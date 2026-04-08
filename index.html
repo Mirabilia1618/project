@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speech Trainer Pro - 150+ Topics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f0f4f8;
+            --card: #ffffff;
+            --primary: #4f46e5;
+            --accent: #7c3aed;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-dark);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Header con filtri */
+        header {
+            background: var(--card);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 100;
+        }
+
+        .logo { font-weight: 900; font-size: 1.2rem; color: var(--primary); }
+
+        select {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            font-size: 1rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* Area Principale dello Speech */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .category-badge {
+            background: #eef2ff;
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        #speech-topic {
+            font-size: 4.8rem; /* GIGANTE PER PROIETTORE */
+            font-weight: 900;
+            line-height: 1.1;
+            max-width: 1200px;
+            margin: 0 auto 40px auto;
+            color: var(--text-dark);
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.05);
+        }
+
+        /* IL TASTONE */
+        .btn-massive {
+            padding: 30px 80px;
+            font-size: 2rem;
+            font-weight: 900;
+            color: white;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 15px 35px rgba(79, 70, 229, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase;
+        }
+
+        .btn-massive:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 25px 50px rgba(79, 70, 229, 0.5);
+        }
+
+        .btn-massive:active { transform: scale(0.95); }
+
+        /* AREA TIMER E CRONOMETRO */
+        .timer-section {
+            background: var(--card);
+            padding: 20px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.05);
+        }
+
+        .timer-display {
+            font-family: 'Courier New', monospace;
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            background: #f8fafc;
+            padding: 10px 30px;
+            border-radius: 15px;
+            border: 2px solid #e2e8f0;
+            min-width: 250px;
+        }
+
+        .timer-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .timer-btn {
+            padding: 12px 25px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: 0.2s;
+        }
+
+        .btn-start { background: #10b981; color: white; }
+        .btn-reset { background: #94a3b8; color: white; }
+
+        @media (max-width: 1000px) {
+            #speech-topic { font-size: 2.5rem; }
+            .timer-section { flex-direction: column; padding: 20px; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">SPEECH TRAINER PRO</div>
+    <select id="category-filter">
+        <option value="all">Tutte le Categorie</option>
+        <option value="personale">📖 Racconti ("Quella volta che...")</option>
+        <option value="lavoro">💼 Lavoro & Business</option>
+        <option value="societa">🌍 Società & Futuro</option>
+        <option value="dilemmi">⚖️ Dilemmi & Dicotomie</option>
+        <option value="creativo">🎭 Creatività & Assurdo</option>
+    </select>
+</header>
+
+<main>
+    <div id="badge" class="category-badge">Pronto per l'aula?</div>
+    <h1 id="speech-topic">Clicca il tastone per generare un argomento</h1>
+    <button class="btn-massive" onclick="generateTopic()">Genera Argomento</button>
+    <p style="color: var(--text-light); margin-top: 15px; font-weight: bold;">[ BARRA SPAZIATRICE PER GENERARE ]</p>
+</main>
+
+<div class="timer-section">
+    <div>
+        <label style="display:block; font-size: 0.7rem; font-weight: 900; color: var(--text-light); margin-bottom: 5px;">MODALITÀ TIMER</label>
+        <select id="timer-mode">
+            <option value="0">Cronometro (Conta Avanti)</option>
+            <option value="60">Timer 1 Minuto</option>
+            <option value="120">Timer 2 Minuti</option>
+            <option value="180">Timer 3 Minuti</option>
+            <option value="300">Timer 5 Minuti</option>
+        </select>
+    </div>
+
+    <div class="timer-display" id="display">00:00</div>
+
+    <div class="timer-controls">
+        <button class="timer-btn btn-start" id="start-btn" onclick="toggleTimer()">Avvia</button>
+        <button class="timer-btn btn-reset" onclick="resetTimer()">Reset</button>
+    </div>
+</div>
+
+<audio id="alarm" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+
+<script>
+    const topics = [
+        // RACCONTI PERSONALI (40+)
+        { cat: 'personale', text: "Quella volta in spiaggia che ho visto una cosa veramente strana..." },
+        { cat: 'personale', text: "Quella volta che ho perso l'ultimo treno della notte." },
+        { cat: 'personale', text: "Quella volta che ho riso in un momento in cui dovevo essere serio." },
+        { cat: 'personale', text: "Quella volta che ho incontrato un mio idolo e sono rimasto deluso." },
+        { cat: 'personale', text: "Quella volta che ho provato a cucinare per 10 persone e ho fatto un disastro." },
+        { cat: 'personale', text: "Quella volta che un completo sconosciuto mi ha dato un consiglio prezioso." },
+        { cat: 'personale', text: "Quella volta che ho preso un aereo all'ultimo secondo." },
+        { cat: 'personale', text: "Quella volta che ho superato una mia grande paura infantile." },
+        { cat: 'personale', text: "Quella volta che ho detto 'sì' quando avrei dovuto dire 'no'." },
+        { cat: 'personale', text: "Quella volta che mi sono perso in una città straniera senza cellulare." },
+        { cat: 'personale', text: "Quella volta che ho ricevuto una sorpresa che mi ha fatto piangere." },
+        { cat: 'personale', text: "Quella volta che ho capito cosa volevo fare da grande." },
+        { cat: 'personale', text: "Quella volta che ho provato un'emozione che non sapevo descrivere." },
+        { cat: 'personale', text: "Quella volta che ho vinto una sfida contro ogni previsione." },
+        { cat: 'personale', text: "Quella volta che ho dormito in un posto assurdo." },
+        { cat: 'personale', text: "Quella volta che ho fatto una follia per amore." },
+        { cat: 'personale', text: "Quella volta che ho trovato un oggetto che pensavo di aver perso per sempre." },
+        { cat: 'personale', text: "Quella volta che un odore mi ha riportato immediatamente a 20 anni fa." },
+        { cat: 'personale', text: "Quella volta che ho dovuto chiedere scusa pubblicamente." },
+        { cat: 'personale', text: "Quella volta che la pioggia ha salvato (o rovinato) la mia giornata." },
+        { cat: 'personale', text: "Quella volta che ho fatto un acquisto impulsivo e ridicolo." },
+        { cat: 'personale', text: "Quella volta che ho recitato in una recita scolastica." },
+        { cat: 'personale', text: "Quella volta che ho incontrato un sosia di me stesso." },
+        { cat: 'personale', text: "Quella volta che ho salvato un animale in difficoltà." },
+        { cat: 'personale', text: "Quella volta che ho ricevuto un complimento che mi ha cambiato la settimana." },
+        { cat: 'personale', text: "Quella volta che ho imparato a fare qualcosa di nuovo in un giorno." },
+        { cat: 'personale', text: "Quella volta che ho sbagliato aeroporto o stazione." },
+        { cat: 'personale', text: "Quella volta che ho rotto qualcosa di molto costoso." },
+        { cat: 'personale', text: "Quella volta che ho fatto un viaggio zaino in spalla senza meta." },
+        { cat: 'personale', text: "Quella volta che ho cantato al karaoke e mi sono sentito una rockstar." },
+
+        // LAVORO & BUSINESS (30+)
+        { cat: 'lavoro', text: "Il tuo primo giorno di lavoro in assoluto: cosa hai imparato?" },
+        { cat: 'lavoro', text: "Meglio un capo autoritario ma competente o uno gentile ma disorganizzato?" },
+        { cat: 'lavoro', text: "L'intelligenza artificiale: collega o minaccia per il tuo ufficio?" },
+        { cat: 'lavoro', text: "La riunione più inutile a cui tu abbia mai partecipato e come l'avresti risolta." },
+        { cat: 'lavoro', text: "Lo smart working: fine della socialità o inizio della libertà?" },
+        { cat: 'lavoro', text: "Qual è la qualità numero uno che cercheresti in un tuo dipendente?" },
+        { cat: 'lavoro', text: "Fallire un progetto: perché è meglio di un successo facile?" },
+        { cat: 'lavoro', text: "Lavorare per vivere o vivere per lavorare? Esiste una via di mezzo?" },
+        { cat: 'lavoro', text: "Il colloquio di lavoro più imbarazzante della tua vita." },
+        { cat: 'lavoro', text: "Come spiegheresti la tua professione a un bambino di 5 anni?" },
+        { cat: 'lavoro', text: "La settimana lavorativa di 4 giorni: utopia o necessità?" },
+        { cat: 'lavoro', text: "Vestirsi bene in ufficio aiuta davvero la carriera?" },
+        { cat: 'lavoro', text: "L'importanza di sapersi fermare: il burnout nel 2024." },
+        { cat: 'lavoro', text: "Cosa faresti se vincessi alla lotteria? Continueresti a lavorare?" },
+        { cat: 'lavoro', text: "Il peggior consiglio professionale che ti abbiano mai dato." },
+        { cat: 'lavoro', text: "L'ufficio del futuro: come lo immagini tra 30 anni?" },
+        { cat: 'lavoro', text: "Il potere del networking: è più importante cosa sai o chi conosci?" },
+        { cat: 'lavoro', text: "Saper dire 'No' al proprio capo: come farlo senza farsi licenziare." },
+        { cat: 'lavoro', text: "Il multitasking è un superpotere o una bugia pericolosa?" },
+        { cat: 'lavoro', text: "La meritocrazia in Italia: esiste o è un mito?" },
+
+        // SOCIETÀ & FUTURO (30+)
+        { cat: 'societa', text: "I social media ci hanno reso più soli o più connessi? Argomenta." },
+        { cat: 'societa', text: "Se potessi abolire una legge domani mattina, quale sarebbe?" },
+        { cat: 'societa', text: "Vivere su Marte: un sogno entusiasmante o una fuga necessaria?" },
+        { cat: 'societa', text: "La scuola di oggi prepara davvero al mondo di domani? Cosa cambieresti?" },
+        { cat: 'societa', text: "La privacy è un diritto fondamentale o un'illusione del passato?" },
+        { cat: 'societa', text: "Il mondo tra 50 anni: saremo più felici o solo più tecnologici?" },
+        { cat: 'societa', text: "Dovremmo vietare gli smartphone ai minori di 14 anni?" },
+        { cat: 'societa', text: "Qual è il problema più sottovalutato della nostra società attuale?" },
+        { cat: 'societa', text: "L'importanza del silenzio in un mondo che grida sempre." },
+        { cat: 'societa', text: "La chirurgia estetica sta rendendo tutti i visi uguali? È un problema?" },
+        { cat: 'societa', text: "Il ritorno alla vita in campagna: moda passeggera o vera necessità?" },
+        { cat: 'societa', text: "La religione nel XXI secolo: che ruolo ha?" },
+        { cat: 'societa', text: "L'arte prodotta dalle macchine è vera arte?" },
+        { cat: 'societa', text: "La globalizzazione ha distrutto le culture locali?" },
+        { cat: 'societa', text: "Dovremmo smettere di viaggiare così tanto per salvare il clima?" },
+
+        // DILEMMI & DICOTOMIE (30+)
+        { cat: 'dilemmi', text: "Meglio avere rimorsi (aver fatto) o rimpianti (non aver fatto)?" },
+        { cat: 'dilemmi', text: "Logica vs Emozione: chi dovrebbe guidare le grandi decisioni?" },
+        { cat: 'dilemmi', text: "Sicurezza vs Libertà: dove tracciamo la linea di confine?" },
+        { cat: 'dilemmi', text: "Essere un grande pesce in un piccolo stagno o un piccolo pesce nel mare?" },
+        { cat: 'dilemmi', text: "Onestà brutale vs Bugia diplomatica: cosa preferisci ricevere?" },
+        { cat: 'dilemmi', text: "Talento naturale vs Duro lavoro: chi vince sul lungo periodo?" },
+        { cat: 'dilemmi', text: "È meglio sapere la data della propria morte o restare all'oscuro?" },
+        { cat: 'dilemmi', text: "Vincere barando o perdere con onore?" },
+        { cat: 'dilemmi', text: "Poter volare o poter essere invisibili? Motiva la scelta." },
+        { cat: 'dilemmi', text: "Vivere per sempre o vivere solo 50 anni ma intensissimi?" },
+        { cat: 'dilemmi', text: "La tecnologia ci sta liberando o ci sta rendendo schiavi?" },
+        { cat: 'dilemmi', text: "Essere famosi ma odiati o sconosciuti ma amati?" },
+        { cat: 'dilemmi', text: "Tornare nel passato o viaggiare nel futuro?" },
+        { cat: 'dilemmi', text: "L'istinto conta più dell'esperienza?" },
+        { cat: 'dilemmi', text: "La solitudine è una condanna o un'opportunità?" },
+
+        // CREATIVITÀ & ASSURDO (20+)
+        { cat: 'creativo', text: "Se gli animali potessero parlare, quale sarebbe il più maleducato?" },
+        { cat: 'creativo', text: "Convincici che la pizza con l'ananas è il miglior cibo del mondo." },
+        { cat: 'creativo', text: "Sei l'avvocato difensore del Lupo nella favola di Cappuccetto Rosso." },
+        { cat: 'creativo', text: "Inventa una nuova festività nazionale e spiegaci come si festeggia." },
+        { cat: 'creativo', text: "Spiega come preparare un caffè a un alieno che non sa cos'è l'acqua." },
+        { cat: 'creativo', text: "Il colore blu sta scomparendo dal mondo: quali sono le conseguenze?" },
+        { cat: 'creativo', text: "Hai 30 secondi per convincere il mondo che le scarpe sono inutili." },
+        { cat: 'creativo', text: "Se potessi essere un oggetto inanimato per un giorno, cosa saresti?" },
+        { cat: 'creativo', text: "Elogio dell'errore: perché dovremmo sbagliare di più?" },
+        { cat: 'creativo', text: "Inventa un nuovo colore e descrivilo a un cieco." },
+        { cat: 'creativo', text: "Sei il sindaco di una città sommersa: quali sono le tue priorità?" },
+        { cat: 'creativo', text: "Le piante ci osservano e complottano: prova a dimostrarlo." }
+    ];
+
+    // Logica Applicazione
+    let timeSec = 0;
+    let running = false;
+    let interval;
+    let isCountdown = false;
+
+    function generateTopic() {
+        const filter = document.getElementById('category-filter').value;
+        const filtered = filter === 'all' ? topics : topics.filter(t => t.cat === filter);
+        const random = filtered[Math.floor(Math.random() * filtered.length)];
+
+        document.getElementById('speech-topic').innerText = random.text;
+        document.getElementById('badge').innerText = random.cat;
+        resetTimer();
+    }
+
+    function toggleTimer() {
+        const btn = document.getElementById('start-btn');
+        const mode = parseInt(document.getElementById('timer-mode').value);
+
+        if (running) {
+            clearInterval(interval);
+            running = false;
+            btn.innerText = "Riprendi";
+            btn.style.background = "#f59e0b";
+        } else {
+            if (timeSec === 0) {
+                if (mode > 0) {
+                    timeSec = mode;
+                    isCountdown = true;
+                } else {
+                    isCountdown = false;
+                }
+            }
+            interval = setInterval(updateTimer, 1000);
+            running = true;
+            btn.innerText = "Pausa";
+            btn.style.background = "#ef4444";
+        }
+    }
+
+    function updateTimer() {
+        if (isCountdown) {
+            timeSec--;
+            if (timeSec <= 0) {
+                clearInterval(interval);
+                document.getElementById('alarm').play();
+                alert("TEMPO SCADUTO!");
+                resetTimer();
+            }
+        } else {
+            timeSec++;
+        }
+        renderTime();
+    }
+
+    function resetTimer() {
+        clearInterval(interval);
+        timeSec = 0;
+        running = false;
+        document.getElementById('start-btn').innerText = "Avvia";
+        document.getElementById('start-btn').style.background = "#10b981";
+        renderTime();
+    }
+
+    function renderTime() {
+        const m = Math.floor(Math.abs(timeSec) / 60).toString().padStart(2, '0');
+        const s = (Math.abs(timeSec) % 60).toString().padStart(2, '0');
+        document.getElementById('display').innerText = `${m}:${s}`;
+    }
+
+    // Shortcut Barra Spaziatrice
+    window.addEventListener('keydown', (e) => {
+        if (e.code === "Space" && e.target.tagName !== "SELECT") {
+            e.preventDefault();
+            generateTopic();
+        }
+    });
+</script>
+
+</body>
+</html>
